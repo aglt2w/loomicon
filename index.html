@@ -14,6 +14,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=20261015c">
 <style>
+  /* 首次渲染图标时，renderIcons 会替换整个占位区。 */
+  .icon-loader {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    padding: 32px 0;
+    color: #626b79;
+    font-size: 13px;
+    animation: loader-appear 160ms ease-out 160ms backwards;
+  }
+  .icon-loader img {
+    border-radius: 7px;
+    animation: loader-lift 1.2s ease-in-out infinite;
+  }
+  .icon-loader::before {
+    content: "";
+    grid-row: 2;
+    width: 26px;
+    height: 4px;
+    border-radius: 50%;
+    background: #1a2b4826;
+    animation: loader-shadow 1.2s ease-in-out infinite;
+  }
+  @keyframes loader-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes loader-lift {
+    50% { transform: translateY(-7px) rotate(-6deg); }
+  }
+  @keyframes loader-shadow {
+    50% { transform: scaleX(.65); opacity: .45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .icon-loader, .icon-loader img, .icon-loader::before { animation: none; }
+  }
   /* Logo和Hero标题字体 */
   .logo, .hero h1 {
     font-family: 'Lexend', sans-serif;
@@ -185,7 +221,10 @@
 <section class="icon-grid-section" id="icon-grid-section">
   <!-- 新增内层对齐容器 -->
   <div class="icons-inner-container">
-    <div id="icon-categories-container"></div>
+    <div id="icon-categories-container" class="icon-loader" role="status">
+      <img src="./assets/favicon.png" width="32" height="32" alt="">
+      <span>正在加载图标…</span>
+    </div>
     <!-- 原有的图标网格容器也放在这个内层容器里 -->
   </div>
 </section>
