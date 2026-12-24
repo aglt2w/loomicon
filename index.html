@@ -24,31 +24,29 @@
     font-size: 13px;
     animation: loader-appear 160ms ease-out 160ms backwards;
   }
-  .icon-loader img {
-    border-radius: 7px;
-    animation: loader-lift 1.2s ease-in-out infinite;
-  }
-  .icon-loader::before {
-    content: "";
-    grid-row: 2;
-    width: 26px;
-    height: 4px;
-    border-radius: 50%;
-    background: #1a2b4826;
-    animation: loader-shadow 1.2s ease-in-out infinite;
-  }
   @keyframes loader-appear {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  @keyframes loader-lift {
-    50% { transform: translateY(-7px) rotate(-6deg); }
+  .loader-water {
+    animation: loader-fill 2.2s ease-in-out infinite;
   }
-  @keyframes loader-shadow {
-    50% { transform: scaleX(.65); opacity: .45; }
+  .loader-water path {
+    animation: loader-wave 1.1s linear infinite;
+  }
+  .loader-water path:last-child { animation-delay: -.35s; }
+  @keyframes loader-fill {
+    0% { transform: translateY(32px); }
+    78%, 100% { transform: translateY(-4px); }
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes loader-wave {
+    to { transform: translateX(-32px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .icon-loader, .icon-loader img, .icon-loader::before { animation: none; }
+    .icon-loader, .loader-water, .loader-water path { animation: none; }
+    .loader-water { transform: translateY(-4px); }
   }
   /* Logo和Hero标题字体 */
   .logo, .hero h1 {
@@ -222,7 +220,21 @@
   <!-- 新增内层对齐容器 -->
   <div class="icons-inner-container">
     <div id="icon-categories-container" class="icon-loader" role="status">
-      <img src="./assets/favicon.png" width="32" height="32" alt="">
+      <!-- 沿用 assets/logo.svg 的轮廓，波纹只在标志内部显示。 -->
+      <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <clipPath id="loader-logo">
+            <path clip-rule="evenodd" d="M20.363,8.426L28.6,5.133L28.6,28.2L3.4,28.2L3.4,6.253L11.964,2.826L20.363,8.426ZM6.2,8.147L6.2,17.327L11.632,14.069L20.155,16.91L25.8,14.651L25.8,9.267L20.036,11.574L11.636,5.972L6.2,8.147Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#loader-logo)">
+          <rect width="32" height="32" fill="#d3d8e1"/>
+          <g class="loader-water">
+            <path fill="#ffd466" d="M0 0q8 4 16 0t16 0 16 0 16 0V40H0Z"/>
+            <path fill="#ffab00" d="M0 2.5q8 4 16 0t16 0 16 0 16 0V40H0Z"/>
+          </g>
+        </g>
+      </svg>
       <span>正在加载图标…</span>
     </div>
     <!-- 原有的图标网格容器也放在这个内层容器里 -->
