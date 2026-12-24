@@ -4,7 +4,7 @@
 
 ## 🌐 网站地址
 
-[https://loomicon.fun/](https://loomicon.fun/)
+[https://loomicon.space/](https://loomicon.space/)
 
 ## 🏗️ 架构说明
 
